@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranking de Performance — Odontologia Palmares</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9fa',
+              100: '#d9f0f3',
+              500: '#008396',
+              600: '#006878',
+              700: '#00525e',
+              800: '#00424c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-800">
+
+  <!-- Toast / Notificação Flutuante -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium border border-slate-700">
+      <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+      <span id="toast-message">Resumo copiado para a área de transferência!</span>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Executivo -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Logo & Título -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i class="fa-solid fa-tooth text-xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Ranking de Performance — Odontologia</h1>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-100">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-600 animate-pulse"></span>
+                Unidade Palmares
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Classificação oficial por soma de pontos • Base: Planilha de Controle</p>
+          </div>
+        </div>
+
+        <!-- Botões de Ação (WhatsApp, Copiar e Simulador) -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <button onclick="shareWhatsApp()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>Compartilhar no WhatsApp</span>
+          </button>
+
+          <button onclick="copySummary()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer" title="Copiar resumo formatado">
+            <i class="fa-regular fa-copy"></i>
+            <span class="hidden sm:inline">Copiar Resumo</span>
+          </button>
+
+          <button onclick="toggleEditModal()" id="btn-edit-mode" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-semibold text-xs sm:text-sm transition cursor-pointer">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Atualizar / Simular</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+
+    <!-- Banner de Modo Simulação Ativo (Oculto por padrão) -->
+    <div id="simulation-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-flask"></i>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-amber-900">Modo de Simulação / Edição Ativo</p>
+          <p class="text-xs text-amber-700">Você está visualizando valores editados localmente. Os cálculos e o pódio foram atualizados em tempo real.</p>
+        </div>
+      </div>
+      <button onclick="resetData()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer shrink-0">
+        <i class="fa-solid fa-rotate-left mr-1"></i> Restaurar Dados Oficiais
+      </button>
+    </div>
+
+    <!-- 1. Cards de KPIs -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="kpi-container">
+      <!-- Preenchido via JS -->
+    </section>
+
+    <!-- 2. Seção de Pódio (Top 3 Ganhadores) -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+        <div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-trophy text-amber-500 text-lg"></i>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Pódio dos Ganhadores — Top 3</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Premiação definida pela maior pontuação acumulada nos indicadores</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+          <i class="fa-solid fa-scale-balanced text-brand-600"></i>
+          Critério: Pontos Totais (Desempate: Qtd. Vendas)
+        </span>
+      </div>
+
+      <!-- Grid do Pódio (1º no centro no desktop, 1º no topo no mobile) -->
+      <div id="podium-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-end">
+        <!-- Preenchido via JS -->
+      </div>
+    </section>
+
+    <!-- 3. Gráficos Interativos -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Gráfico de Ranking por Pontuação -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 flex flex-col">
+        <div class="mb-4">
+          <h3 class="text-base font-bold text-slate-900">Comparativo de Pontuação por Dentista</h3>
+          <p class="text-xs text-slate-500">Destaque em Ouro, Prata e Bronze para os líderes do ranking</p>
+        </div>
+        <div class="relative flex-1 min-h-[290px] w-full">
+          <canvas id="rankingChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Gráfico de Vendas por Indicador -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 flex flex-col">
+        <div class="mb-4">
+          <h3 class="text-base font-bold text-slate-900">Volume de Vendas por Indicador</h3>
+          <p class="text-xs text-slate-500">Distribuição total de procedimentos e contratos fechados</p>
+        </div>
+        <div class="relative flex-1 min-h-[290px] w-full">
+          <canvas id="indicatorsChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Classificação Geral & Detalhamento de Vendas -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <!-- Header da Tabela com Filtros e Busca -->
+      <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Classificação Geral & Vendas por Indicador</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Acompanhe a pontuação e a quantidade exata de vendas de cada dentista</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <!-- Filtros Rápidos -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+            <button onclick="setFilter('all')" id="filter-all" class="filter-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition cursor-pointer">
+              Todos (<span id="count-all">12</span>)
+            </button>
+            <button onclick="setFilter('active')" id="filter-active" class="filter-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              Com Pontos (<span id="count-active">9</span>)
+            </button>
+            <button onclick="setFilter('top3')" id="filter-top3" class="filter-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              Top 3
+            </button>
+          </div>
+
+          <!-- Busca por Nome -->
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="search-input" oninput="renderDashboard()" placeholder="Buscar dentista..." class="w-full sm:w-52 pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+          </div>
+        </div>
+      </div>
+
+      <!-- Versão Desktop: Tabela Completa -->
+      <div class="hidden md:block overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <th class="py-3.5 pl-6 pr-3 w-16 text-center">Pos.</th>
+              <th class="py-3.5 px-4">Dentista</th>
+              <th class="py-3.5 px-4 text-center bg-brand-50/50 text-brand-800">Pontos</th>
+              <th class="py-3.5 px-4 text-center">Vendas</th>
+              <th class="py-3.5 px-2.5 text-center" title="3 pts cada">Planos</th>
+              <th class="py-3.5 px-2.5 text-center" title="2 a 4 pts conforme faixa">Boletos</th>
+              <th class="py-3.5 px-2.5 text-center" title="3 pts cada">Orto</th>
+              <th class="py-3.5 px-2.5 text-center" title="1 pt cada">Claream.</th>
+              <th class="py-3.5 px-2.5 text-center" title="4 pts cada">Prótese</th>
+              <th class="py-3.5 px-2.5 text-center" title="5 pts cada">Implantes</th>
+              <th class="py-3.5 pl-2.5 pr-6 text-center" title="2 pts cada">Sisos</th>
+            </tr>
+          </thead>
+          <tbody id="desktop-table-body" class="divide-y divide-slate-100 text-sm">
+            <!-- Preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Versão Mobile: Cards Otimizados para WhatsApp -->
+      <div id="mobile-cards-container" class="md:hidden divide-y divide-slate-100">
+        <!-- Preenchido via JS -->
+      </div>
+    </section>
+
+    <!-- 5. Quadro Explicativo da Dinâmica de Pontuação -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Dinâmica e Tabela de Pontuação</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Entenda o peso de cada indicador na composição do ranking</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- Implantes -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Maior Peso</span>
+            <h3 class="text-sm font-bold text-slate-900 mt-0.5">Implantes</h3>
+            <p class="text-xs text-slate-500 mt-1">Por implante fechado</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-bold text-xs shrink-0">5 pts</span>
+        </div>
+
+        <!-- Prótese -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Reabilitação</span>
+            <h3 class="text-sm font-bold text-slate-900 mt-0.5">Prótese</h3>
+            <p class="text-xs text-slate-500 mt-1">Por contrato de prótese</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-bold text-xs shrink-0">4 pts</span>
+        </div>
+
+        <!-- Boletos -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 sm:col-span-2">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-brand-600">Pontuação Progressiva por Faixa</span>
+              <h3 class="text-sm font-bold text-slate-900 mt-0.5">Boletos</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-brand-100 text-brand-800 font-bold text-xs shrink-0">2 a 4 pts</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-2.5 pt-2.5 border-t border-slate-200/80 text-xs">
+            <div class="bg-white p-2 rounded-lg border border-slate-100">
+              <span class="block text-slate-500">Até R$ 1.500</span>
+              <strong class="text-slate-900 font-bold">2 pontos</strong>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-slate-100">
+              <span class="block text-slate-500">&gt; R$ 1.500</span>
+              <strong class="text-slate-900 font-bold">3 pontos</strong>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-slate-100">
+              <span class="block text-slate-500">&gt; R$ 5.000</span>
+              <strong class="text-brand-700 font-bold">4 pontos</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Planos -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Planos</h3>
+            <p class="text-xs text-slate-500 mt-1">Adesão de planos odontológicos</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs shrink-0">3 pts</span>
+        </div>
+
+        <!-- Ortodontia -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Ortodontia</h3>
+            <p class="text-xs text-slate-500 mt-1">Instalação / contrato ortodôntico</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs shrink-0">3 pts</span>
+        </div>
+
+        <!-- Sisos -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Sisos</h3>
+            <p class="text-xs text-slate-500 mt-1">Cirurgia de terceiros molares</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs shrink-0">2 pts</span>
+        </div>
+
+        <!-- Clareamento -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Clareamento</h3>
+            <p class="text-xs text-slate-500 mt-1">Estética dental</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs shrink-0">1 pt</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-slate-200/80 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+    <p>Painel de Performance Comercial • Equipe de Dentistas — Unidade Palmares</p>
+    <p>Anotações clínicas da linha superior desconsideradas conforme regra oficial.</p>
+  </footer>
+
+  <!-- Modal de Edição / Simulação Rápida -->
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Header do Modal -->
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Atualizar / Simular Vendas da Equipe</h3>
+          <p class="text-xs text-slate-500">Altere as quantidades abaixo para simular o novo pódio e compartilhar no WhatsApp.</p>
+        </div>
+        <button onclick="toggleEditModal()" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-500 flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Corpo Editável -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 font-bold text-[11px] uppercase">
+                <th class="py-2 pr-3">Dentista</th>
+                <th class="py-2 px-1.5 text-center">Planos<br><span class="text-[10px] font-normal text-slate-400">(3 pts)</span></th>
+                <th class="py-2 px-1.5 text-center">Boletos<br><span class="text-[10px] font-normal text-slate-400">(qtd)</span></th>
+                <th class="py-2 px-1.5 text-center">Pts Bol.<br><span class="text-[10px] font-normal text-slate-400">(total)</span></th>
+                <th class="py-2 px-1.5 text-center">Orto<br><span class="text-[10px] font-normal text-slate-400">(3 pts)</span></th>
+                <th class="py-2 px-1.5 text-center">Claream.<br><span class="text-[10px] font-normal text-slate-400">(1 pt)</span></th>
+                <th class="py-2 px-1.5 text-center">Prótese<br><span class="text-[10px] font-normal text-slate-400">(4 pts)</span></th>
+                <th class="py-2 px-1.5 text-center">Implantes<br><span class="text-[10px] font-normal text-slate-400">(5 pts)</span></th>
+                <th class="py-2 pl-1.5 text-center">Sisos<br><span class="text-[10px] font-normal text-slate-400">(2 pts)</span></th>
+              </tr>
+            </thead>
+            <tbody id="edit-table-body" class="divide-y divide-slate-100">
+              <!-- Inputs gerados via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Footer do Modal -->
+      <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="resetData()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          Restaurar Valores Originais
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleEditModal()" class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Cancelar
+          </button>
+          <button onclick="applySimulation()" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+            Aplicar e Recalcular Ranking
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DADOS OFICIAIS DA PLANILHA (Anotações clínicas da linha superior ignoradas)
+    // =========================================================================
+    const OFFICIAL_DATA = [
+      { id: 1,  name: 'Dra. Camila',   planos: 4, boletos: 2, boletosPts: 8, orto: 0, clareamento: 0, protese: 1, implantes: 0, sisos: 1 }, // 26 pts (8 vendas)
+      { id: 2,  name: 'Dra. Carolina', planos: 1, boletos: 0, boletosPts: 0, orto: 6, clareamento: 1, protese: 0, implantes: 0, sisos: 0 }, // 22 pts (8 vendas)
+      { id: 3,  name: 'Dr. Ednaldo',   planos: 1, boletos: 0, boletosPts: 0, orto: 0, clareamento: 1, protese: 4, implantes: 0, sisos: 0 }, // 20 pts (6 vendas)
+      { id: 4,  name: 'Dra. Darlene',  planos: 3, boletos: 0, boletosPts: 0, orto: 0, clareamento: 0, protese: 0, implantes: 0, sisos: 0 }, // 9 pts (3 vendas)
+      { id: 5,  name: 'Dra. Lourrane', planos: 1, boletos: 0, boletosPts: 0, orto: 2, clareamento: 0, protese: 0, implantes: 0, sisos: 0 }, // 9 pts (3 vendas)
+      { id: 6,  name: 'Dra. Tainá',    planos: 1, boletos: 0, boletosPts: 0, orto: 0, clareamento: 0, protese: 0, implantes: 1, sisos: 0 }, // 8 pts (2 vendas)
+      { id: 7,  name: 'Dra. Allanis',  planos: 1, boletos: 0, boletosPts: 0, orto: 1, clareamento: 0, protese: 0, implantes: 0, sisos: 0 }, // 6 pts (2 vendas)
+      { id: 8,  name: 'Dr. Gustavo',   planos: 1, boletos: 0, boletosPts: 0, orto: 0, clareamento: 0, protese: 0, implantes: 0, sisos: 0 }, // 3 pts (1 venda)
+      { id: 9,  name: 'Dr. Breno',     planos: 0, boletos: 0, boletosPts: 0, orto: 0, clareamento: 0, protese: 0, implantes: 0, sisos: 1 }, // 2 pts (1 venda)
+      { id: 10, name: 'Dra. Luana',    planos: 0, boletos: 0, boletosPts: 0, orto: 0, clareamento: 0, protese: 0, implantes: 0, sisos: 0 }, // 0 pts (0 vendas)
+      { id: 11, name: 'Dr. Arthur',    planos: 0, boletos: 0, boletosPts: 0, orto: 0, clareamento: 0, protese: 0, implantes: 0, sisos: 0 }, // 0 pts (0 vendas)
+      { id: 12, name: 'Dr. Marcelo',   planos: 0, boletos: 0, boletosPts: 0, orto: 0, clareamento: 0, protese: 0, implantes: 0, sisos: 0 }  // 0 pts (0 vendas)
+    ];
+
+    // Pesos dos indicadores fixos
+    const WEIGHTS = {
+      planos: 3,
+      orto: 3,
+      clareamento: 1,
+      protese: 4,
+      implantes: 5,
+      sisos: 2
+    };
+
+    // Estado atual da aplicação
+    let currentData = JSON.parse(JSON.stringify(OFFICIAL_DATA));
+    let currentFilter = 'all';
+    let isSimulated = false;
+    let rankingChartInstance = null;
+    let indicatorsChartInstance = null;
+
+    // =========================================================================
+    // CÁLCULOS E ORDENAÇÃO DO RANKING
+    // =========================================================================
+    function computeRanking(data) {
+      const enriched = data.map(d => {
+        const totalSales = d.planos + d.boletos + d.orto + d.clareamento + d.protese + d.implantes + d.sisos;
+        const totalPoints =
+          (d.planos * WEIGHTS.planos) +
+          d.boletosPts +
+          (d.orto * WEIGHTS.orto) +
+          (d.clareamento * WEIGHTS.clareamento) +
+          (d.protese * WEIGHTS.protese) +
+          (d.implantes * WEIGHTS.implantes) +
+          (d.sisos * WEIGHTS.sisos);
+
+        return {
+          ...d,
+          totalSales,
+          totalPoints
+        };
+      });
+
+      // Ordenação: 1º Maior Pontuação, 2º Maior Quantidade de Vendas, 3º Ordem original
+      enriched.sort((a, b) => {
+        if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
+        if (b.totalSales !== a.totalSales) return b.totalSales - a.totalSales;
+        return a.id - b.id;
+      });
+
+      // Atribuir posição no ranking
+      return enriched.map((item, idx) => ({
+        ...item,
+        rank: idx + 1
+      }));
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DE KPIs
+    // =========================================================================
+    function renderKPIs(ranked) {
+      const leader = ranked[0];
+      const totalTeamPoints = ranked.reduce((acc, d) => acc + d.totalPoints, 0);
+      const totalTeamSales = ranked.reduce((acc, d) => acc + d.totalSales, 0);
+
+      // Calcular indicador mais vendido
+      const indicatorTotals = [
+        { name: 'Planos', count: ranked.reduce((a, d) => a + d.planos, 0) },
+        { name: 'Ortodontia', count: ranked.reduce((a, d) => a + d.orto, 0) },
+        { name: 'Prótese', count: ranked.reduce((a, d) => a + d.protese, 0) },
+        { name: 'Boletos', count: ranked.reduce((a, d) => a + d.boletos, 0) },
+        { name: 'Clareamento', count: ranked.reduce((a, d) => a + d.clareamento, 0) },
+        { name: 'Sisos', count: ranked.reduce((a, d) => a + d.sisos, 0) },
+        { name: 'Implantes', count: ranked.reduce((a, d) => a + d.implantes, 0) }
+      ].sort((a, b) => b.count - a.count);
+
+      const topIndicator = indicatorTotals[0];
+
+      const kpiHTML = `
+        <!-- KPI 1: Líder Atual -->
+        <div class="bg-white rounded-2xl border border-amber-200/90 shadow-sm p-4 sm:p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider">Líder Atual</span>
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+              <i class="fa-solid fa-crown text-sm"></i>
+            </span>
+          </div>
+          <div class="text-lg sm:text-xl font-extrabold text-slate-900 truncate">${leader.name}</div>
+          <div class="mt-1 flex items-center gap-1.5 text-xs font-semibold text-amber-700">
+            <span class="px-2 py-0.5 rounded-md bg-amber-100">${leader.totalPoints} pts</span>
+            <span class="text-slate-400">•</span>
+            <span class="text-slate-600">${leader.totalSales} vendas</span>
+          </div>
+        </div>
+
+        <!-- KPI 2: Pontuação Total -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total de Pontos</span>
+            <span class="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+              <i class="fa-solid fa-bolt text-sm"></i>
+            </span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">${totalTeamPoints} <span class="text-sm font-semibold text-slate-400">pts</span></div>
+          <p class="mt-1 text-xs text-slate-500">Pontuação acumulada da equipe</p>
+        </div>
+
+        <!-- KPI 3: Total de Vendas -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total de Vendas</span>
+            <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i class="fa-solid fa-chart-line text-sm"></i>
+            </span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">${totalTeamSales} <span class="text-sm font-semibold text-slate-400">vendas</span></div>
+          <p class="mt-1 text-xs text-slate-500">Contratos e procedimentos fechados</p>
+        </div>
+
+        <!-- KPI 4: Indicador Mais Vendido -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Mais Vendido</span>
+            <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <i class="fa-solid fa-fire text-sm"></i>
+            </span>
+          </div>
+          <div class="text-lg sm:text-xl font-extrabold text-slate-900 truncate">${topIndicator.name}</div>
+          <div class="mt-1 flex items-center gap-1.5 text-xs font-semibold text-indigo-600">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50">${topIndicator.count} vendas</span>
+            <span class="text-slate-400">•</span>
+            <span class="text-slate-500">${totalTeamSales > 0 ? Math.round((topIndicator.count / totalTeamSales) * 100) : 0}% do total</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('kpi-container').innerHTML = kpiHTML;
+    }
+
+    // =========================================================================
+    // HELPER: GERAR CHIPS DE VENDAS DETALHADAS
+    // =========================================================================
+    function getSalesChips(dentist, theme = 'neutral') {
+      const items = [];
+      if (dentist.planos > 0)      items.push(`${dentist.planos} ${dentist.planos === 1 ? 'Plano' : 'Planos'}`);
+      if (dentist.boletos > 0)     items.push(`${dentist.boletos} ${dentist.boletos === 1 ? 'Boleto' : 'Boletos'}`);
+      if (dentist.orto > 0)        items.push(`${dentist.orto} Orto`);
+      if (dentist.clareamento > 0) items.push(`${dentist.clareamento} Claream.`);
+      if (dentist.protese > 0)     items.push(`${dentist.protese} ${dentist.protese === 1 ? 'Prótese' : 'Próteses'}`);
+      if (dentist.implantes > 0)   items.push(`${dentist.implantes} ${dentist.implantes === 1 ? 'Implante' : 'Implantes'}`);
+      if (dentist.sisos > 0)       items.push(`${dentist.sisos} ${dentist.sisos === 1 ? 'Siso' : 'Sisos'}`);
+
+      if (items.length === 0) {
+        return `<span class="text-xs text-slate-400 italic">Nenhuma venda registrada</span>`;
+      }
+
+      const chipStyles = {
+        gold: 'bg-white/90 text-amber-900 border-amber-300/80',
+        silver: 'bg-white/90 text-slate-800 border-slate-300/80',
+        bronze: 'bg-white/90 text-orange-950 border-orange-300/80',
+        neutral: 'bg-slate-100 text-slate-700 border-slate-200'
+      };
+
+      return items.map(label => `
+        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ${chipStyles[theme]}">
+          ${label}
+        </span>
+      `).join('');
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DO PÓDIO (OURO, PRATA E BRONZE)
+    // =========================================================================
+    function renderPodium(ranked) {
+      const first = ranked[0];
+      const second = ranked[1];
+      const third = ranked[2];
+
+      // Ordem visual no desktop: 2º (Prata) à esquerda, 1º (Ouro) ao centro elevado, 3º (Bronze) à direita
+      // No mobile (grid-cols-1): usamos order-1 para Ouro, order-2 para Prata, order-3 para Bronze
+      const podiumHTML = `
+        <!-- 2º LUGAR: PRATA -->
+        <div class="order-2 md:order-1 rounded-2xl bg-gradient-to-b from-slate-100 to-slate-200/70 border-2 border-slate-300 p-5 shadow-sm relative transition hover:-translate-y-0.5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-600 text-white text-xs font-bold shadow-xs">
+              <i class="fa-solid fa-medal text-slate-200"></i> 2º LUGAR • PRATA
+            </span>
+            <span class="w-9 h-9 rounded-full bg-white border border-slate-300 text-slate-600 font-extrabold text-sm flex items-center justify-center shadow-xs">2º</span>
+          </div>
+
+          <h3 class="text-lg font-extrabold text-slate-900">${second.name}</h3>
+
+          <div class="mt-3 flex items-baseline justify-between bg-white/80 rounded-xl px-3.5 py-2.5 border border-slate-200/90">
+            <div>
+              <span class="text-2xl font-black text-slate-800">${second.totalPoints}</span>
+              <span class="text-xs font-bold text-slate-500 uppercase ml-1">pontos</span>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-bold text-slate-700">${second.totalSales} ${second.totalSales === 1 ? 'venda' : 'vendas'}</span>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-slate-300/60">
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Composição das vendas:</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${getSalesChips(second, 'silver')}
+            </div>
+          </div>
+        </div>
+
+        <!-- 1º LUGAR: OURO (Destaque Central e Maior) -->
+        <div class="order-1 md:order-2 rounded-2xl bg-gradient-to-b from-amber-100 via-amber-50 to-amber-100/80 border-2 border-amber-400 p-6 shadow-md relative md:-mt-4 transition hover:-translate-y-0.5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold shadow-xs">
+              <i class="fa-solid fa-trophy text-amber-100"></i> 1º LUGAR • OURO
+            </span>
+            <span class="w-10 h-10 rounded-full bg-amber-400 text-amber-950 font-black text-base flex items-center justify-center shadow-xs border-2 border-white">
+              <i class="fa-solid fa-crown"></i>
+            </span>
+          </div>
+
+          <h3 class="text-xl font-black text-amber-950">${first.name}</h3>
+
+          <div class="mt-3 flex items-baseline justify-between bg-white/95 rounded-xl px-4 py-3 border border-amber-300 shadow-2xs">
+            <div>
+              <span class="text-3xl font-black text-amber-600">${first.totalPoints}</span>
+              <span class="text-xs font-extrabold text-amber-800 uppercase ml-1">pontos</span>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-extrabold text-slate-800">${first.totalSales} ${first.totalSales === 1 ? 'venda' : 'vendas'}</span>
+            </div>
+          </div>
+
+          <div class="mt-3.5 pt-3 border-t border-amber-300/70">
+            <p class="text-[11px] font-bold text-amber-800 uppercase tracking-wider mb-1.5">Composição das vendas:</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${getSalesChips(first, 'gold')}
+            </div>
+          </div>
+        </div>
+
+        <!-- 3º LUGAR: BRONZE -->
+        <div class="order-3 rounded-2xl bg-gradient-to-b from-orange-100/90 to-amber-100/50 border-2 border-amber-700/40 p-5 shadow-sm relative transition hover:-translate-y-0.5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B45309] text-white text-xs font-bold shadow-xs">
+              <i class="fa-solid fa-award text-orange-200"></i> 3º LUGAR • BRONZE
+            </span>
+            <span class="w-9 h-9 rounded-full bg-white border border-amber-700/30 text-[#B45309] font-extrabold text-sm flex items-center justify-center shadow-xs">3º</span>
+          </div>
+
+          <h3 class="text-lg font-extrabold text-slate-900">${third.name}</h3>
+
+          <div class="mt-3 flex items-baseline justify-between bg-white/85 rounded-xl px-3.5 py-2.5 border border-orange-200">
+            <div>
+              <span class="text-2xl font-black text-[#B45309]">${third.totalPoints}</span>
+              <span class="text-xs font-bold text-amber-900/70 uppercase ml-1">pontos</span>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-bold text-slate-700">${third.totalSales} ${third.totalSales === 1 ? 'venda' : 'vendas'}</span>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-orange-300/60">
+            <p class="text-[11px] font-semibold text-amber-900/75 uppercase tracking-wider mb-1.5">Composição das vendas:</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${getSalesChips(third, 'bronze')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('podium-container').innerHTML = podiumHTML;
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DA TABELA (DESKTOP) E CARDS (MOBILE)
+    // =========================================================================
+    function renderLeaderboard(ranked) {
+      const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+
+      // Atualizar contadores dos filtros
+      document.getElementById('count-all').textContent = ranked.length;
+      document.getElementById('count-active').textContent = ranked.filter(d => d.totalPoints > 0).length;
+
+      const filtered = ranked.filter(d => {
+        const matchesSearch = d.name.toLowerCase().includes(searchTerm);
+        if (!matchesSearch) return false;
+        if (currentFilter === 'active') return d.totalPoints > 0;
+        if (currentFilter === 'top3') return d.rank <= 3;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const emptyState = `
+          <div class="p-8 text-center text-slate-500">
+            <i class="fa-regular fa-face-meh text-2xl mb-2 text-slate-400"></i>
+            <p class="text-sm font-medium">Nenhum dentista encontrado com os filtros selecionados.</p>
+          </div>
+        `;
+        document.getElementById('desktop-table-body').innerHTML = `<tr><td colspan="11">${emptyState}</td></tr>`;
+        document.getElementById('mobile-cards-container').innerHTML = emptyState;
+        return;
+      }
+
+      // Helper para estilizar badge de posição e linha do Top 3
+      const getRankStyle = (rank) => {
+        if (rank === 1) return {
+          rowClass: 'bg-amber-50/70 hover:bg-amber-100/60',
+          badge: '<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-400 text-amber-950 font-black text-xs shadow-2xs"><i class="fa-solid fa-trophy text-[11px]"></i></span>',
+          label: '1º • Ouro',
+          ptsBadge: 'bg-amber-500 text-white'
+        };
+        if (rank === 2) return {
+          rowClass: 'bg-slate-100/80 hover:bg-slate-200/60',
+          badge: '<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-500 text-white font-bold text-xs shadow-2xs">2º</span>',
+          label: '2º • Prata',
+          ptsBadge: 'bg-slate-600 text-white'
+        };
+        if (rank === 3) return {
+          rowClass: 'bg-orange-50/70 hover:bg-orange-100/60',
+          badge: '<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#B45309] text-white font-bold text-xs shadow-2xs">3º</span>',
+          label: '3º • Bronze',
+          ptsBadge: 'bg-[#B45309] text-white'
+        };
+        return {
+          rowClass: 'hover:bg-slate-50',
+          badge: `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs">${rank}º</span>`,
+          label: `${rank}º lugar`,
+          ptsBadge: 'bg-brand-50 text-brand-800 border border-brand-200'
+        };
+      };
+
+      const formatCell = (val) => val > 0
+        ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-100 font-bold text-slate-800 text-xs">${val}</span>`
+        : `<span class="text-slate-300 text-xs">0</span>`;
+
+      // Desktop Rows
+      document.getElementById('desktop-table-body').innerHTML = filtered.map(d => {
+        const st = getRankStyle(d.rank);
+        return `
+          <tr class="${st.rowClass} transition">
+            <td class="py-3.5 pl-6 pr-3 text-center">${st.badge}</td>
+            <td class="py-3.5 px-4">
+              <div class="font-bold text-slate-900 flex items-center gap-2">
+                <span>${d.name}</span>
+                ${d.rank <= 3 ? `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/90 border border-slate-200 text-slate-700">${st.label}</span>` : ''}
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-center bg-brand-50/30">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg font-extrabold text-xs ${st.ptsBadge}">
+                ${d.totalPoints} pts
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-center font-bold text-slate-700">
+              ${d.totalSales}
+            </td>
+            <td class="py-3.5 px-2.5 text-center">${formatCell(d.planos)}</td>
+            <td class="py-3.5 px-2.5 text-center">${formatCell(d.boletos)}</td>
+            <td class="py-3.5 px-2.5 text-center">${formatCell(d.orto)}</td>
+            <td class="py-3.5 px-2.5 text-center">${formatCell(d.clareamento)}</td>
+            <td class="py-3.5 px-2.5 text-center">${formatCell(d.protese)}</td>
+            <td class="py-3.5 px-2.5 text-center">${formatCell(d.implantes)}</td>
+            <td class="py-3.5 pl-2.5 pr-6 text-center">${formatCell(d.sisos)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Mobile Cards
+      document.getElementById('mobile-cards-container').innerHTML = filtered.map(d => {
+        const st = getRankStyle(d.rank);
+        const chipTheme = d.rank === 1 ? 'gold' : d.rank === 2 ? 'silver' : d.rank === 3 ? 'bronze' : 'neutral';
+        return `
+          <div class="p-4 ${st.rowClass}">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                ${st.badge}
+                <div class="truncate">
+                  <h4 class="font-bold text-slate-900 text-sm truncate">${d.name}</h4>
+                  <span class="text-xs text-slate-500">${d.totalSales} ${d.totalSales === 1 ? 'venda realizada' : 'vendas realizadas'}</span>
+                </div>
+              </div>
+              <div class="shrink-0 text-right">
+                <span class="inline-flex items-center px-3 py-1 rounded-xl font-extrabold text-xs ${st.ptsBadge}">
+                  ${d.totalPoints} pts
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-2.5 pl-10 flex flex-wrap gap-1.5">
+              ${getSalesChips(d, chipTheme)}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DOS GRÁFICOS (CHART.JS)
+    // =========================================================================
+    function renderCharts(ranked) {
+      // Filtrar quem tem pontuação > 0 para manter o gráfico limpo e legível
+      const activeDentists = ranked.filter(d => d.totalPoints > 0);
+      const labels = activeDentists.map(d => `${d.rank}º ${d.name}`);
+      const pointsData = activeDentists.map(d => d.totalPoints);
+
+      // Cores Ouro, Prata, Bronze e Azul Petróleo
+      const barColors = activeDentists.map(d => {
+        if (d.rank === 1) return '#F59E0B'; // Ouro
+        if (d.rank === 2) return '#64748B'; // Prata
+        if (d.rank === 3) return '#B45309'; // Bronze
+        return '#006878';                   // Brand Teal
+      });
+
+      const ctxRanking = document.getElementById('rankingChart').getContext('2d');
+      if (rankingChartInstance) rankingChartInstance.destroy();
+
+      rankingChartInstance = new Chart(ctxRanking, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Pontuação Total',
+            data: pointsData,
+            backgroundColor: barColors,
+            borderRadius: 8,
+            barPercentage: 0.68
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                label: (ctx) => {
+                  const dentist = activeDentists[ctx.dataIndex];
+                  return ` ${dentist.totalPoints} pontos (${dentist.totalSales} vendas)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: '#F1F5F9' },
+              ticks: { font: { family: 'Inter', size: 11 }, color: '#64748B' }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { family: 'Inter', size: 12, weight: '600' }, color: '#1E293B' }
+            }
+          }
+        }
+      });
+
+      // Gráfico 2: Distribuição de Vendas por Indicador
+      const indicatorLabels = ['Planos', 'Ortodontia', 'Prótese', 'Boletos', 'Clareamento', 'Sisos', 'Implantes'];
+      const indicatorValues = [
+        ranked.reduce((a, d) => a + d.planos, 0),
+        ranked.reduce((a, d) => a + d.orto, 0),
+        ranked.reduce((a, d) => a + d.protese, 0),
+        ranked.reduce((a, d) => a + d.boletos, 0),
+        ranked.reduce((a, d) => a + d.clareamento, 0),
+        ranked.reduce((a, d) => a + d.sisos, 0),
+        ranked.reduce((a, d) => a + d.implantes, 0)
+      ];
+
+      const ctxIndicators = document.getElementById('indicatorsChart').getContext('2d');
+      if (indicatorsChartInstance) indicatorsChartInstance.destroy();
+
+      indicatorsChartInstance = new Chart(ctxIndicators, {
+        type: 'bar',
+        data: {
+          labels: indicatorLabels,
+          datasets: [{
+            label: 'Qtd. Vendas',
+            data: indicatorValues,
+            backgroundColor: [
+              '#006878',
+              '#008396',
+              '#0EA5E9',
+              '#F59E0B',
+              '#6366F1',
+              '#10B981',
+              '#8B5CF6'
+            ],
+            borderRadius: 8,
+            barPercentage: 0.6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                label: (ctx) => ` ${ctx.parsed.y} vendas realizadas`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { stepSize: 2, font: { family: 'Inter', size: 11 }, color: '#64748B' },
+              grid: { color: '#F1F5F9' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'Inter', size: 11, weight: '600' }, color: '#334155' }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // CONTROLES DE FILTRO E RENDERIZAÇÃO GERAL
+    // =========================================================================
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        btn.classList.add('text-slate-600');
+      });
+      const activeBtn = document.getElementById(`filter-${filter}`);
+      activeBtn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+      activeBtn.classList.remove('text-slate-600');
+
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      const ranked = computeRanking(currentData);
+      renderKPIs(ranked);
+      renderPodium(ranked);
+      renderLeaderboard(ranked);
+      renderCharts(ranked);
+    }
+
+    // =========================================================================
+    // COMPARTILHAMENTO NO WHATSAPP E CÓPIA DE RESUMO
+    // =========================================================================
+    function buildWhatsAppMessage() {
+      const ranked = computeRanking(currentData);
+      const top1 = ranked[0];
+      const top2 = ranked[1];
+      const top3 = ranked[2];
+      const totalPts = ranked.reduce((a, d) => a + d.totalPoints, 0);
+      const totalSales = ranked.reduce((a, d) => a + d.totalSales, 0);
+      const currentUrl = window.location.href;
+
+      return `🦷 *RANKING DE PERFORMANCE — ODONTOLOGIA (PALMARES)* 🏆\n\n` +
+             `Confira a classificação atualizada por pontuação:\n\n` +
+             `🥇 *1º Lugar (Ouro):* ${top1.name} — *${top1.totalPoints} pts* (${top1.totalSales} vendas)\n` +
+             `🥈 *2º Lugar (Prata):* ${top2.name} — *${top2.totalPoints} pts* (${top2.totalSales} vendas)\n` +
+             `🥉 *3º Lugar (Bronze):* ${top3.name} — *${top3.totalPoints} pts* (${top3.totalSales} vendas)\n\n` +
+             `📊 *Resumo da Equipe:* ${totalPts} pontos acumulados | ${totalSales} vendas totais.\n\n` +
+             `📲 Acesse o painel completo:\n${currentUrl}`;
+    }
+
+    function shareWhatsApp() {
+      const text = encodeURIComponent(buildWhatsAppMessage());
+      const whatsappUrl = `https://api.whatsapp.com/send?text=${text}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function copySummary() {
+      const text = buildWhatsAppMessage();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Resumo do ranking copiado! Pronto para colar no WhatsApp.');
+      } catch (err) {
+        showToast('Não foi possível copiar o resumo.', true);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      const toastIcon = document.getElementById('toast-icon');
+
+      toastMsg.textContent = message;
+      toastIcon.className = isError
+        ? 'fa-solid fa-circle-exclamation text-rose-400'
+        : 'fa-solid fa-circle-check text-emerald-400';
+
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // MODAL DE EDIÇÃO / SIMULAÇÃO EM TEMPO REAL
+    // =========================================================================
+    function toggleEditModal() {
+      const modal = document.getElementById('edit-modal');
+      const isHidden = modal.classList.contains('hidden');
+
+      if (isHidden) {
+        populateEditTable();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function populateEditTable() {
+      const tbody = document.getElementById('edit-table-body');
+      tbody.innerHTML = currentData.map((d, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 pr-3 font-semibold text-slate-800 whitespace-nowrap">${d.name}</td>
+          <td class="py-1.5 px-1 text-center"><input type="number" min="0" data-idx="${idx}" data-field="planos" value="${d.planos}" class="sim-input w-12 text-center border border-slate-200 rounded-lg py-1 text-xs font-semibold"></td>
+          <td class="py-1.5 px-1 text-center"><input type="number" min="0" data-idx="${idx}" data-field="boletos" value="${d.boletos}" class="sim-input w-12 text-center border border-slate-200 rounded-lg py-1 text-xs font-semibold"></td>
+          <td class="py-1.5 px-1 text-center"><input type="number" min="0" data-idx="${idx}" data-field="boletosPts" value="${d.boletosPts}" class="sim-input w-14 text-center border border-brand-200 bg-brand-50/40 rounded-lg py-1 text-xs font-bold text-brand-800"></td>
+          <td class="py-1.5 px-1 text-center"><input type="number" min="0" data-idx="${idx}" data-field="orto" value="${d.orto}" class="sim-input w-12 text-center border border-slate-200 rounded-lg py-1 text-xs font-semibold"></td>
+          <td class="py-1.5 px-1 text-center"><input type="number" min="0" data-idx="${idx}" data-field="clareamento" value="${d.clareamento}" class="sim-input w-12 text-center border border-slate-200 rounded-lg py-1 text-xs font-semibold"></td>
+          <td class="py-1.5 px-1 text-center"><input type="number" min="0" data-idx="${idx}" data-field="protese" value="${d.protese}" class="sim-input w-12 text-center border border-slate-200 rounded-lg py-1 text-xs font-semibold"></td>
+          <td class="py-1.5 px-1 text-center"><input type="number" min="0" data-idx="${idx}" data-field="implantes" value="${d.implantes}" class="sim-input w-12 text-center border border-slate-200 rounded-lg py-1 text-xs font-semibold"></td>
+          <td class="py-1.5 pl-1 text-center"><input type="number" min="0" data-idx="${idx}" data-field="sisos" value="${d.sisos}" class="sim-input w-12 text-center border border-slate-200 rounded-lg py-1 text-xs font-semibold"></td>
+        </tr>
+      `).join('');
+    }
+
+    function applySimulation() {
+      const inputs = document.querySelectorAll('.sim-input');
+      inputs.forEach(input => {
+        const idx = parseInt(input.dataset.idx, 10);
+        const field = input.dataset.field;
+        const val = Math.max(0, parseInt(input.value, 10) || 0);
+        currentData[idx][field] = val;
+      });
+
+      isSimulated = true;
+      document.getElementById('simulation-banner').classList.remove('hidden');
+      toggleEditModal();
+      renderDashboard();
+      showToast('Ranking recalculado com os novos valores!');
+    }
+
+    function resetData() {
+      currentData = JSON.parse(JSON.stringify(OFFICIAL_DATA));
+      isSimulated = false;
+      document.getElementById('simulation-banner').classList.add('hidden');
+      if (!document.getElementById('edit-modal').classList.contains('hidden')) {
+        toggleEditModal();
+      }
+      renderDashboard();
+      showToast('Dados oficiais da planilha restaurados.');
+    }
+
+    // Inicializar Dashboard ao carregar a página
+    window.addEventListener('DOMContentLoaded', renderDashboard);
+  </script>
+</body>
+</html>
