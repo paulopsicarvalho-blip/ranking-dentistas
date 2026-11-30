@@ -56,12 +56,11 @@
       padding: 20px 16px;
     }
 
-    /* Hero Header */
     .hero {
       background: linear-gradient(125deg, var(--teal-dark) 0%, var(--teal) 60%, #0e8596 100%);
       color: #ffffff;
       border-radius: 22px;
-      padding: 26px 28px;
+      padding: 24px 22px;
       box-shadow: var(--shadow-md);
       display: flex;
       flex-wrap: wrap;
@@ -87,14 +86,14 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       margin-bottom: 4px;
     }
 
     .hero p {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: rgba(255, 255, 255, 0.88);
     }
 
@@ -116,7 +115,7 @@
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .btn:hover {
@@ -145,10 +144,9 @@
       color: var(--text);
     }
 
-    /* KPI Row */
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
       margin-bottom: 24px;
     }
@@ -172,7 +170,7 @@
     }
 
     .kpi .val {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 4px;
@@ -183,7 +181,6 @@
       color: var(--text-muted);
     }
 
-    /* Headings */
     .sec-head {
       display: flex;
       flex-wrap: wrap;
@@ -204,24 +201,18 @@
       color: var(--text-muted);
     }
 
-    /* Top 3 Podium */
     .podium {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 16px;
       margin-bottom: 26px;
     }
 
     .pod-card {
       border-radius: 20px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow-sm);
       border: 2px solid transparent;
-      transition: transform 0.16s ease;
-    }
-
-    .pod-card:hover {
-      transform: translateY(-3px);
     }
 
     .pod-card.gold {
@@ -258,7 +249,7 @@
     .bronze .pod-tag { background: var(--bronze-badge); }
 
     .pod-name {
-      font-size: 1.38rem;
+      font-size: 1.35rem;
       font-weight: 800;
       margin-bottom: 12px;
     }
@@ -267,7 +258,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.7);
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 14px;
@@ -275,7 +266,7 @@
 
     .pod-stat strong {
       display: block;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
     }
 
@@ -292,7 +283,7 @@
     }
 
     .chip {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid rgba(15, 23, 42, 0.1);
       color: var(--text);
       padding: 4px 9px;
@@ -301,12 +292,11 @@
       font-weight: 700;
     }
 
-    /* Main Card */
     .box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow-sm);
       margin-bottom: 24px;
     }
@@ -350,12 +340,8 @@
       padding: 9px 13px;
       font-family: inherit;
       font-size: 0.86rem;
-      min-width: 230px;
+      min-width: 210px;
       outline: none;
-    }
-
-    .search:focus {
-      border-color: var(--teal);
     }
 
     .table-scroll {
@@ -430,16 +416,15 @@
       font-size: 0.8rem;
     }
 
-    /* Bottom Grid */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 20px;
     }
 
     .rules-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
@@ -478,7 +463,7 @@
 
     .sim-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 12px;
       margin: 14px 0;
     }
@@ -530,4 +515,368 @@
   <div class="wrap">
     <header class="hero">
       <div>
-        <div class="hero-badge">🦷 Clínica Odontológica Palma
+        <div class="hero-badge">🦷 Clínica Odontológica Palmares</div>
+        <h1>Dashboard de Performance da Equipe</h1>
+        <p>Classificação oficial baseada na soma de pontos ponderados • Acompanhamento de vendas por indicador</p>
+      </div>
+      <div class="hero-actions">
+        <a id="waLink" class="btn btn-wa" target="_blank" rel="noopener">
+          📲 Compartilhar no WhatsApp
+        </a>
+        <button id="copySummary" class="btn btn-glass" type="button">
+          📋 Copiar Resumo
+        </button>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpiSection"></section>
+
+    <div class="sec-head">
+      <h2>🏆 Pódio dos Ganhadores (Top 3)</h2>
+      <span>Definido pela pontuação total acumulada — não apenas pela quantidade de vendas</span>
+    </div>
+    <section class="podium" id="podiumSection"></section>
+
+    <section class="box">
+      <div class="sec-head">
+        <h2>📊 Classificação Geral e Vendas por Indicador</h2>
+        <span>Veja a pontuação e o total de vendas de cada dentista em todos os indicadores</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="pills">
+          <button class="pill-btn active" data-filter="all" type="button">Todos (12)</button>
+          <button class="pill-btn" data-filter="top3" type="button">Top 3 Pódio</button>
+          <button class="pill-btn" data-filter="active" type="button">Com Pontuação</button>
+        </div>
+        <input id="searchBox" class="search" type="text" placeholder="Buscar dentista pelo nome..." />
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Posição</th>
+              <th>Dentista</th>
+              <th>Pontos</th>
+              <th>Total Vendas</th>
+              <th>Planos</th>
+              <th>Boletos</th>
+              <th>Ortodontia</th>
+              <th>Clareamento</th>
+              <th>Prótese</th>
+              <th>Implantes</th>
+              <th>Sisos</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="box">
+        <div class="sec-head">
+          <h2>🎯 Dinâmica de Pontuação</h2>
+          <span>Pesos aplicados a cada indicador</span>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <div class="top-line"><strong>Planos</strong><span class="badge-pts">3 pts</span></div>
+            <p>Por plano odontológico fechado</p>
+          </div>
+          <div class="rule-card">
+            <div class="top-line"><strong>Boletos</strong><span class="badge-pts">2 à 4 pts</span></div>
+            <p>Até R$ 1.500 (2) • &gt; R$ 1.500 (3) • &gt; R$ 5.000 (4)</p>
+          </div>
+          <div class="rule-card">
+            <div class="top-line"><strong>Ortodontia</strong><span class="badge-pts">3 pts</span></div>
+            <p>Por contrato de ortodontia</p>
+          </div>
+          <div class="rule-card">
+            <div class="top-line"><strong>Clareamento</strong><span class="badge-pts">1 pt</span></div>
+            <p>Por clareamento realizado</p>
+          </div>
+          <div class="rule-card">
+            <div class="top-line"><strong>Prótese</strong><span class="badge-pts">4 pts</span></div>
+            <p>Por prótese fechada</p>
+          </div>
+          <div class="rule-card">
+            <div class="top-line"><strong>Implantes</strong><span class="badge-pts">5 pts</span></div>
+            <p>Por implante realizado</p>
+          </div>
+          <div class="rule-card">
+            <div class="top-line"><strong>Sisos</strong><span class="badge-pts">2 pts</span></div>
+            <p>Por siso vendido/realizado</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="sec-head">
+          <h2>⚡ Simulador de Pontuação</h2>
+          <span>Teste cenários antes de compartilhar</span>
+        </div>
+        <p style="font-size:0.84rem; color:var(--text-muted);">
+          Adicione vendas de teste para simular como a pontuação e o pódio reagem.
+        </p>
+        <div class="sim-grid">
+          <div class="field">
+            <label for="simDoctor">Dentista</label>
+            <select id="simDoctor"></select>
+          </div>
+          <div class="field">
+            <label for="simInd">Indicador</label>
+            <select id="simInd">
+              <option value="Planos|3">Planos (+3 pts)</option>
+              <option value="Boletos|3">Boletos (+3 pts)</option>
+              <option value="Ortodontia|3">Ortodontia (+3 pts)</option>
+              <option value="Clareamento|1">Clareamento (+1 pt)</option>
+              <option value="Prótese|4">Prótese (+4 pts)</option>
+              <option value="Implantes|5">Implantes (+5 pts)</option>
+              <option value="Sisos|2">Sisos (+2 pts)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="simAmount">Quantidade</label>
+            <input id="simAmount" type="number" min="1" max="50" value="1" />
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="btnSimAdd" class="btn btn-teal" type="button">+ Simular Venda</button>
+          <button id="btnSimReset" class="btn btn-muted" type="button">Restaurar Dados</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const SHARE_URL = "https://paulopsicarvalho-blip.github.io/ranking-dentistas/";
+
+    const BASE_DATA = [
+      { name: "Dr. Ednaldo",   pontos: 30, Planos: 1, Boletos: 0, Ortodontia: 3, Clareamento: 2, Prótese: 4, Implantes: 0, Sisos: 0 },
+      { name: "Dra. Camila",   pontos: 26, Planos: 4, Boletos: 2, Ortodontia: 0, Clareamento: 0, Prótese: 1, Implantes: 0, Sisos: 1 },
+      { name: "Dra. Carolina", pontos: 22, Planos: 1, Boletos: 0, Ortodontia: 6, Clareamento: 1, Prótese: 0, Implantes: 0, Sisos: 0 },
+      { name: "Dra. Darlene",  pontos: 9,  Planos: 3, Boletos: 0, Ortodontia: 0, Clareamento: 0, Prótese: 0, Implantes: 0, Sisos: 0 },
+      { name: "Dra. Lourrane", pontos: 9,  Planos: 1, Boletos: 0, Ortodontia: 2, Clareamento: 0, Prótese: 0, Implantes: 0, Sisos: 0 },
+      { name: "Dra. Tainá",    pontos: 8,  Planos: 1, Boletos: 0, Ortodontia: 0, Clareamento: 0, Prótese: 0, Implantes: 1, Sisos: 0 },
+      { name: "Dra. Allanis",  pontos: 6,  Planos: 1, Boletos: 0, Ortodontia: 1, Clareamento: 0, Prótese: 0, Implantes: 0, Sisos: 0 },
+      { name: "Dr. Gustavo",   pontos: 3,  Planos: 1, Boletos: 0, Ortodontia: 0, Clareamento: 0, Prótese: 0, Implantes: 0, Sisos: 0 },
+      { name: "Dr. Marcelo",   pontos: 3,  Planos: 1, Boletos: 0, Ortodontia: 0, Clareamento: 0, Prótese: 0, Implantes: 0, Sisos: 0 },
+      { name: "Dr. Breno",     pontos: 2,  Planos: 0, Boletos: 0, Ortodontia: 0, Clareamento: 0, Prótese: 0, Implantes: 0, Sisos: 1 },
+      { name: "Dr. Arthur",    pontos: 0,  Planos: 0, Boletos: 0, Ortodontia: 0, Clareamento: 0, Prótese: 0, Implantes: 0, Sisos: 0 },
+      { name: "Dra. Luana",    pontos: 0,  Planos: 0, Boletos: 0, Ortodontia: 0, Clareamento: 0, Prótese: 0, Implantes: 0, Sisos: 0 }
+    ];
+
+    const IND_KEYS = ["Planos", "Boletos", "Ortodontia", "Clareamento", "Prótese", "Implantes", "Sisos"];
+
+    function cloneBaseData() {
+      return BASE_DATA.map(item => ({
+        name: item.name,
+        pontos: item.pontos,
+        Planos: item.Planos,
+        Boletos: item.Boletos,
+        Ortodontia: item.Ortodontia,
+        Clareamento: item.Clareamento,
+        Prótese: item.Prótese,
+        Implantes: item.Implantes,
+        Sisos: item.Sisos
+      }));
+    }
+
+    let currentData = cloneBaseData();
+    let activeFilter = "all";
+    let searchTerm = "";
+
+    function sumSales(item) {
+      return IND_KEYS.reduce((total, k) => total + (Number(item[k]) || 0), 0);
+    }
+
+    function computeRanking() {
+      return currentData
+        .map(item => {
+          const sales = sumSales(item);
+          const avg = sales > 0 ? (item.pontos / sales).toFixed(2).replace(".", ",") : "0,00";
+          return { ...item, totalVendas: sales, avgPts: avg };
+        })
+        .sort((a, b) => b.pontos - a.pontos || b.totalVendas - a.totalVendas || a.name.localeCompare(b.name))
+        .map((item, index) => ({ ...item, pos: index + 1 }));
+    }
+
+    function notify(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function buildWhatsAppText(rows) {
+      const teamPts = rows.reduce((s, r) => s + r.pontos, 0);
+      const teamSales = rows.reduce((s, r) => s + r.totalVendas, 0);
+      const [first, second, third] = rows;
+
+      return [
+        `🦷 *RANKING DA EQUIPE — CLÍNICA PALMARES*`,
+        `⭐ Pontos da Equipe: *${teamPts} pts* | 🎯 Total de Vendas: *${teamSales}*`,
+        ``,
+        `🥇 *1º Lugar (Ouro):* ${first.name} — *${first.pontos} pts* (${first.totalVendas} vendas)`,
+        `🥈 *2º Lugar (Prata):* ${second.name} — *${second.pontos} pts* (${second.totalVendas} vendas)`,
+        `🥉 *3º Lugar (Bronze):* ${third.name} — *${third.pontos} pts* (${third.totalVendas} vendas)`,
+        ``,
+        `📊 Confira o ranking completo e as vendas por indicador:`,
+        SHARE_URL
+      ].join("\n");
+    }
+
+    function render() {
+      const ranked = computeRanking();
+      const teamPts = ranked.reduce((s, r) => s + r.pontos, 0);
+      const teamSales = ranked.reduce((s, r) => s + r.totalVendas, 0);
+      const leader = ranked[0];
+
+      const indSummary = IND_KEYS.map(key => ({
+        key,
+        qty: ranked.reduce((s, r) => s + (Number(r[key]) || 0), 0)
+      })).sort((a, b) => b.qty - a.qty);
+      const bestInd = indSummary[0];
+      const pctInd = teamSales > 0 ? Math.round((bestInd.qty / teamSales) * 100) : 0;
+
+      document.getElementById("kpiSection").innerHTML = `
+        <div class="kpi">
+          <div class="label">🏆 Líder Atual</div>
+          <div class="val">${leader.name}</div>
+          <div class="desc">${leader.pontos} pts • ${leader.totalVendas} vendas</div>
+        </div>
+        <div class="kpi">
+          <div class="label">⭐ Pontuação da Equipe</div>
+          <div class="val">${teamPts} pts</div>
+          <div class="desc">Soma ponderada dos indicadores</div>
+        </div>
+        <div class="kpi">
+          <div class="label">🎯 Total de Vendas</div>
+          <div class="val">${teamSales}</div>
+          <div class="desc">Vendas registadas no período</div>
+        </div>
+        <div class="kpi">
+          <div class="label">🔥 Indicador Destaque</div>
+          <div class="val">${bestInd.key}</div>
+          <div class="desc">${bestInd.qty} vendas (${pctInd}% do total)</div>
+        </div>
+      `;
+
+      const podiumCfg = [
+        { cls: "gold", title: "1º LUGAR • OURO 🥇" },
+        { cls: "silver", title: "2º LUGAR • PRATA 🥈" },
+        { cls: "bronze", title: "3º LUGAR • BRONZE 🥉" }
+      ];
+
+      document.getElementById("podiumSection").innerHTML = ranked.slice(0, 3).map((person, idx) => {
+        const badges = IND_KEYS
+          .filter(k => person[k] > 0)
+          .map(k => `<span class="chip">${k}: ${person[k]}</span>`)
+          .join("");
+
+        return `
+          <div class="pod-card ${podiumCfg[idx].cls}">
+            <div class="pod-tag">${podiumCfg[idx].title}</div>
+            <div class="pod-name">${person.name}</div>
+            <div class="pod-stats">
+              <div class="pod-stat"><strong>${person.pontos}</strong><small>Pontos</small></div>
+              <div class="pod-stat"><strong>${person.totalVendas}</strong><small>Vendas</small></div>
+              <div class="pod-stat"><strong>${person.avgPts}</strong><small>Pts/Venda</small></div>
+            </div>
+            <div class="pod-chips">${badges || '<span class="chip">Sem vendas registadas</span>'}</div>
+          </div>
+        `;
+      }).join("");
+
+      const filteredRows = ranked.filter(r => {
+        const matchName = r.name.toLowerCase().includes(searchTerm.toLowerCase());
+        if (!matchName) return false;
+        if (activeFilter === "top3") return r.pos <= 3;
+        if (activeFilter === "active") return r.pontos > 0;
+        return true;
+      });
+
+      document.getElementById("tableBody").innerHTML = filteredRows.map(r => {
+        const rowClass = r.pos === 1 ? "tr-gold" : r.pos === 2 ? "tr-silver" : r.pos === 3 ? "tr-bronze" : "";
+        const posLabel = r.pos === 1 ? "1º 🥇" : r.pos === 2 ? "2º 🥈" : r.pos === 3 ? "3º 🥉" : `${r.pos}º`;
+
+        return `
+          <tr class="${rowClass}">
+            <td><strong>${posLabel}</strong></td>
+            <td>${r.name}</td>
+            <td class="pts-cell">${r.pontos} pts</td>
+            <td><span class="sales-badge">${r.totalVendas}</span></td>
+            <td>${r.Planos}</td>
+            <td>${r.Boletos}</td>
+            <td>${r.Ortodontia}</td>
+            <td>${r.Clareamento}</td>
+            <td>${r.Prótese}</td>
+            <td>${r.Implantes}</td>
+            <td>${r.Sisos}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const shareMsg = buildWhatsAppText(ranked);
+      document.getElementById("waLink").href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
+      document.getElementById("copySummary").onclick = async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareMsg);
+            notify("Resumo copiado para o WhatsApp!");
+          } else {
+            notify("Use o botão Compartilhar no WhatsApp.");
+          }
+        } catch {
+          notify("Não foi possível copiar automaticamente.");
+        }
+      };
+    }
+
+    function setupControls() {
+      const doctorSelect = document.getElementById("simDoctor");
+      doctorSelect.innerHTML = BASE_DATA.map(d => `<option value="${d.name}">${d.name}</option>`).join("");
+
+      document.getElementById("btnSimAdd").addEventListener("click", () => {
+        const docName = doctorSelect.value;
+        const [indKey, ptsVal] = document.getElementById("simInd").value.split("|");
+        const qty = Math.max(1, parseInt(document.getElementById("simAmount").value, 10) || 1);
+        const entry = currentData.find(d => d.name === docName);
+        if (entry) {
+          entry[indKey] = (Number(entry[indKey]) || 0) + qty;
+          entry.pontos += qty * Number(ptsVal);
+          render();
+          notify(`Simulação aplicada: +${qty} ${indKey} para ${docName}`);
+        }
+      });
+
+      document.getElementById("btnSimReset").addEventListener("click", () => {
+        currentData = cloneBaseData();
+        render();
+        notify("Dados oficiais restaurados!");
+      });
+
+      document.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      document.getElementById("searchBox").addEventListener("input", e => {
+        searchTerm = e.target.value;
+        render();
+      });
+    }
+
+    setupControls();
+    render();
+  </script>
+</body>
+</html>
